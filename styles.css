@@ -1,0 +1,251 @@
+﻿/* Reset y caja modelo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: #fff;
+  background: #000;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("BACK.jpg") center/cover no-repeat;
+  opacity: 0.14;
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Layout con Grid */
+body {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-top: 5.25rem; /* espacio para nav fija */
+}
+
+@media (min-width: 900px) {
+  body {
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+    grid-template-columns: 2.5fr 1fr;
+    padding-top: 5.25rem;
+  }
+}
+
+.site__header {
+  grid-area: header;
+  background: linear-gradient(135deg, #111, #000);
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.75rem 1rem;
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.header__badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0b3d91;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  z-index: 1100;
+}
+
+.nav__list {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav__item {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.nav__link {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  border: 2px solid transparent;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.nav__link:active {
+  transform: translateY(0);
+}
+
+.site__main {
+  grid-area: main;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.section {
+  background: rgba(255, 255, 255, 0.92);
+  color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.section__title {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  font-size: 1.4rem;
+  color: #000;
+}
+
+.columns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.columns__item {
+  flex: 1 1 220px;
+  min-width: 220px;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.03);
+  color: #000;
+}
+
+.columns__item h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.article {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.article h3 {
+  margin-top: 0;
+}
+
+.site__aside {
+  grid-area: aside;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.aside__title {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.aside__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.aside__link {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.75rem;
+  color: #000;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.aside__link:hover,
+.aside__link:focus-visible {
+  background: rgba(0, 0, 0, 0.12);
+  transform: translateX(2px);
+}
+
+.site__footer {
+  grid-area: footer;
+  padding: 1rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #000;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .nav__list {
+    justify-content: flex-start;
+  }
+}
